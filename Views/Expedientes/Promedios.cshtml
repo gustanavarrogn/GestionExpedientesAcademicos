@@ -1,0 +1,59 @@
+﻿@model IEnumerable<dynamic>
+
+<h1 class="text-primary mb-4">Promedio de Notas por Alumno</h1>
+
+<table class="table table-striped table-hover table-bordered shadow">
+    <thead class="table-primary">
+        <tr>
+            <th>Alumno</th>
+            <th>Promedio</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Alumno</td>
+                <td>@item.Promedio.ToString("0.00")</td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<a asp-controller="Expedientes" asp-action="Index" class="btn btn-secondary">
+    Volver a Expedientes
+</a>
+<hr />
+
+<h2 class="text-success mt-4">Gráfica de Promedios</h2>
+
+<canvas id="graficaPromedios" width="400" height="150"></canvas>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    const nombres = [
+    @foreach (var item in Model)
+    {
+        @: "@item.Alumno",
+    }
+    ];
+
+    const promedios = [
+    @foreach (var item in Model)
+    {
+        @: @item.Promedio,
+    }
+    ];
+
+    new Chart(document.getElementById('graficaPromedios'), {
+    type: 'bar',
+    data: {
+    labels: nombres,
+    datasets: [{
+    label: 'Promedio de notas',
+    data: promedios
+    }]
+    }
+    });
+</script>
